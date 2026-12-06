@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1020" viewBox="0 0 1500 1020">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="36" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#182C42">Keep product evidence separate from evaluation labels</text>
+<text x="50" y="91" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#465C72">Public data import prepares two workflows: customer assistance and retrieval measurement</text>
+<rect x="50" y="165" width="350" height="130" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="68" y="187" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Published ESCI mirror</text>
+<text x="68" y="229" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Real products and queries</text>
+<text x="68" y="259" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Original relevance judgments</text>
+<rect x="505" y="165" width="450" height="130" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="523" y="187" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Importer and data audit</text>
+<text x="523" y="229" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Cache, normalize and quarantine</text>
+<text x="523" y="259" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Preserve original split and IDs</text>
+<rect x="1080" y="165" width="370" height="130" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="1098" y="187" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Source manifest</text>
+<text x="1098" y="229" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Raw responses and hashes</text>
+<text x="1098" y="259" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">License, notice and exclusions</text>
+<rect x="50" y="470" width="350" height="130" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="68" y="492" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Products JSON</text>
+<text x="68" y="534" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">873 retained product records</text>
+<text x="68" y="564" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Text, IDs and provenance</text>
+<rect x="575" y="470" width="350" height="130" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="593" y="492" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Queries JSON</text>
+<text x="593" y="534" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Queries and candidate IDs</text>
+<text x="593" y="564" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Original train and test splits</text>
+<rect x="1100" y="470" width="350" height="150" rx="16" fill="#F1F7F3" stroke="#A7BACC" stroke-width="2"/>
+<text x="1118" y="492" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Judgments JSON</text>
+<text x="1118" y="534" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">3,420 relevance judgments</text>
+<text x="1118" y="564" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Exact, Substitute, Complement</text>
+<text x="1118" y="594" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">and Irrelevant</text>
+<rect x="50" y="795" width="350" height="150" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="68" y="817" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Chat runtime</text>
+<text x="68" y="859" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Search product evidence</text>
+<text x="68" y="889" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Model sees tool results</text>
+<text x="68" y="919" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">No relevance labels loaded</text>
+<rect x="840" y="795" width="610" height="150" rx="16" fill="#F1F7F3" stroke="#A7BACC" stroke-width="2"/>
+<text x="858" y="817" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Offline evaluation</text>
+<text x="858" y="859" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Rank observed judged candidates</text>
+<text x="858" y="889" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Compare predictions with original labels</text>
+<text x="858" y="919" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Save metrics and per-query results</text>
+<polyline points="400,230 505,230" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="505.00,230.00 493.29,235.65 493.29,224.35" fill="#667D94"/>
+<polyline points="955,230 1080,230" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="1080.00,230.00 1068.29,235.65 1068.29,224.35" fill="#667D94"/>
+<polyline points="730,295 730,380 225,380 225,470" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="225.00,470.00 219.35,458.29 230.65,458.29" fill="#667D94"/>
+<polyline points="730,295 730,380 750,380 750,470" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="750.00,470.00 744.35,458.29 755.65,458.29" fill="#667D94"/>
+<polyline points="730,380 1275,380 1275,470" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="1275.00,470.00 1269.35,458.29 1280.65,458.29" fill="#667D94"/>
+<polyline points="225,600 225,795" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="225.00,795.00 219.35,783.29 230.65,783.29" fill="#667D94"/>
+<polyline points="400,535 475,535 475,665 940,665 940,795" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="940.00,795.00 934.35,783.29 945.65,783.29" fill="#667D94"/>
+<polyline points="750,600 750,725 1115,725 1115,795" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="1115.00,795.00 1109.35,783.29 1120.65,783.29" fill="#667D94"/>
+<polyline points="1275,620 1275,795" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="1275.00,795.00 1269.35,783.29 1280.65,783.29" fill="#667D94"/>
+<text x="50" y="977" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#465C72">The bounded dataset slice can contain incomplete query groups. Scores apply to observed candidates.</text>
+</svg>

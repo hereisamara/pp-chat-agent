@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> discovery
+    discovery --> recommending: search_products
+    recommending --> recommending: another search
+    recommending --> awaiting_confirmation: propose_selection
+    discovery --> awaiting_confirmation: propose_selection
+    awaiting_confirmation --> shortlist_ready: valid API confirmation
+    awaiting_confirmation --> discovery: any new message
+    discovery --> handoff: handoff tool
+    recommending --> handoff: handoff tool

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="890" viewBox="0 0 1500 890">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="36" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#182C42">One conversational agent with six tools</text>
+<text x="50" y="91" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#465C72">Process boundaries and storage in the current implementation</text>
+<rect x="40" y="315" width="300" height="150" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="58" y="337" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Terminal client</text>
+<text x="58" y="379" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">client.py</text>
+<text x="58" y="409" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Messages and confirmation</text>
+<rect x="440" y="205" width="590" height="350" rx="16" fill="#F5F8FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="465" y="230" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#182C42">One Python server process</text>
+<text x="465" y="295" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#182C42">HTTP handler                         server.py</text>
+<text x="465" y="340" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#182C42">Agent controller                    agent.py</text>
+<text x="465" y="385" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#182C42">Tool executor and catalog      commerce.py</text>
+<text x="465" y="430" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#182C42">Provider adapter                    providers.py</text>
+<text x="465" y="475" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#182C42">Provider choice: scripted Demo OR Ollama</text>
+<rect x="1130" y="315" width="330" height="150" rx="16" fill="#F1F7F3" stroke="#A7BACC" stroke-width="2"/>
+<text x="1148" y="337" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Ollama inference</text>
+<text x="1148" y="379" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Separate model service</text>
+<text x="1148" y="409" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">When Ollama is enabled</text>
+<rect x="440" y="680" width="300" height="140" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="458" y="702" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">SQLite file</text>
+<text x="458" y="744" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">esci_chat.sqlite3</text>
+<text x="458" y="774" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Sessions and request replay</text>
+<rect x="800" y="680" width="360" height="140" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="818" y="702" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Catalog JSON</text>
+<text x="818" y="744" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">data/esci/products.json</text>
+<text x="818" y="774" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">In-memory BM25 index</text>
+<polyline points="340,390 440,390" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="440.00,390.00 428.29,395.65 428.29,384.35" fill="#667D94"/>
+<text x="354" y="350" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#465C72">HTTP</text>
+<polyline points="1030,390 1130,390" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="1130.00,390.00 1118.29,395.65 1118.29,384.35" fill="#667D94"/>
+<text x="1045" y="350" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#465C72">HTTP</text>
+<polyline points="590,555 590,680" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="590.00,680.00 584.35,668.29 595.65,668.29" fill="#667D94"/>
+<text x="390" y="609" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#465C72">Read and commit</text>
+<polyline points="970,555 970,680" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="970.00,680.00 964.35,668.29 975.65,668.29" fill="#667D94"/>
+<text x="1000" y="609" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#465C72">Load and search</text>
+<text x="50" y="851" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#465C72">Catalog text supports recommendations. Current price, stock and policies remain unknown.</text>
+</svg>

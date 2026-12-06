@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1080" viewBox="0 0 1500 1080">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="36" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#182C42">How one turn uses a model and tools</text>
+<text x="50" y="91" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#465C72">The same controller runs either the real model provider or the scripted routing provider</text>
+<rect x="40" y="170" width="300" height="130" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="58" y="192" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">New user message</text>
+<text x="58" y="234" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Load saved conversation</text>
+<text x="58" y="264" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Append customer message</text>
+<rect x="440" y="170" width="400" height="130" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="458" y="192" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Call provider</text>
+<text x="458" y="234" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">System + history + schemas</text>
+<text x="458" y="264" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Receive assistant message</text>
+<rect x="1000" y="170" width="350" height="130" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="1018" y="192" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Tool calls requested</text>
+<text x="1018" y="234" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Inspect structured calls</text>
+<text x="1018" y="264" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Do not execute model text</text>
+<rect x="1000" y="440" width="350" height="140" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="1018" y="462" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Validate tool request</text>
+<text x="1018" y="504" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Allowed name and arguments</text>
+<text x="1018" y="534" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Run allowed calls in order</text>
+<rect x="440" y="440" width="400" height="140" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="458" y="462" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Execute business tool</text>
+<text x="458" y="504" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Catalog read or draft state</text>
+<text x="458" y="534" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Return result or validation error</text>
+<rect x="440" y="710" width="400" height="140" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="458" y="732" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Append tool results</text>
+<text x="458" y="774" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Results become model context</text>
+<text x="458" y="804" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Continue within loop budgets</text>
+<rect x="1000" y="710" width="350" height="140" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="1018" y="732" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Accept final answer</text>
+<text x="1018" y="774" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">No tool calls in this response</text>
+<text x="1018" y="804" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Require nonempty text</text>
+<rect x="1000" y="910" width="350" height="130" rx="16" fill="#F1F6FB" stroke="#A7BACC" stroke-width="2"/>
+<text x="1018" y="932" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#182C42">Commit completed turn</text>
+<text x="1018" y="974" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Snapshot and replay response</text>
+<text x="1018" y="1004" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#182C42">Return reply and trace</text>
+<polyline points="340,235 440,235" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="440.00,235.00 428.29,240.65 428.29,229.35" fill="#667D94"/>
+<polyline points="840,235 1000,235" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="1000.00,235.00 988.29,240.65 988.29,229.35" fill="#667D94"/>
+<polyline points="1175,300 1175,440" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="1175.00,440.00 1169.35,428.29 1180.65,428.29" fill="#667D94"/>
+<text x="1190" y="360" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#465C72">Yes</text>
+<polyline points="1000,510 840,510" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="840.00,510.00 851.71,504.35 851.71,515.65" fill="#667D94"/>
+<polyline points="640,580 640,710" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="640.00,710.00 634.35,698.29 645.65,698.29" fill="#667D94"/>
+<polyline points="440,780 380,780 380,235 440,235" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="440.00,235.00 428.29,240.65 428.29,229.35" fill="#667D94"/>
+<text x="282" y="625" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#465C72">Repeat</text>
+<polyline points="1350,235 1430,235 1430,780 1350,780" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="1350.00,780.00 1361.71,774.35 1361.71,785.65" fill="#667D94"/>
+<text x="1380" y="335" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#465C72">No</text>
+<polyline points="1175,850 1175,910" fill="none" stroke="#667D94" stroke-width="3"/>
+<polygon points="1175.00,910.00 1169.35,898.29 1180.65,898.29" fill="#667D94"/>
+<text x="50" y="935" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#182C42">Failure path</text>
+<text x="50" y="977" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#465C72">Roll back draft state, retain diagnostic events</text>
+<text x="50" y="1010" dominant-baseline="hanging" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#465C72">Six model rounds and twelve tool calls per turn</text>
+</svg>

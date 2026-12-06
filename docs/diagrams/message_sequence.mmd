@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant Client
+    participant Controller
+    participant SQLite
+    participant Ollama
+    participant Tools
+    Client->>Controller: POST message with request ID
+    Controller->>SQLite: Check saved request and load session
+    SQLite-->>Controller: Previous state
+    Controller->>Ollama: System prompt, history and tool schemas
+    Ollama-->>Controller: remember_needs and search_products calls
+    Controller->>Tools: Validate and execute calls in order
+    Tools-->>Controller: Updated needs and product evidence
+    Controller->>Ollama: History including tool results
+    Ollama-->>Controller: Final assistant response
+    Controller->>SQLite: Commit state and response together
+    SQLite-->>Controller: Commit complete
+    Controller-->>Client: Reply, public state and trace
