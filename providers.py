@@ -2,8 +2,11 @@
 import json
 import os
 import re
+import threading
+import time
 import urllib.error
 import urllib.request
+from runtime_config import DEFAULT_MODEL, options, reply_timeout
 
 
 class ProviderError(Exception):
@@ -84,24 +87,54 @@ class Ollama:
     name = "ollama"
 
     def __init__(self):
-        self.model = os.environ.get("CHAT_MODEL", "qwen3:8b")
+        self.model = os.environ.get("CHAT_MODEL", DEFAULT_MODEL)
+        self.options = options()
         self.url = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/") + "/api/chat"
+        self.inference_lock = threading.Lock()
 
     def complete(self, messages, tools):
-        payload = {"model": self.model, "messages": messages, "tools": tools, "stream": False}
+        return self.complete_before(messages, tools, time.monotonic() + reply_timeout())
+
+    def complete_before(self, messages, tools, deadline):
+        if not self.inference_lock.acquire(blocking=False):
+            raise ProviderError("Local model is busy; wait for the active conversation")
+        try:
+            return self._complete(messages, tools, deadline)
+        finally:
+            self.inference_lock.release()
+
+    def _complete(self, messages, tools, deadline):
+        if os.environ.get("CHAT_RESOURCE_GUARD") == "1":
+            from resource_guard import check_resources, ResourceStop
+            try:
+                check_resources()
+            except ResourceStop as exc:
+                raise ProviderError("Local inference stopped: " + str(exc)) from None
+        payload = {"model": self.model, "messages": messages, "tools": tools, "stream": False,
+                   "think": False, "keep_alive": "30s",
+                   "options": self.options}
         request = urllib.request.Request(self.url, json.dumps(payload).encode(),
                                          {"Content-Type": "application/json"})
         key = os.environ.get("OLLAMA_API_KEY")
         if key:
             request.add_header("Authorization", "Bearer " + key)
         try:
-            with urllib.request.urlopen(request, timeout=45) as response:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise ProviderError("Reply deadline reached before model request; turn not committed")
+            with urllib.request.urlopen(request, timeout=remaining) as response:
                 raw = response.read(2_000_001)
+            if time.monotonic() > deadline:
+                raise ProviderError("Five-minute reply deadline exceeded; turn not committed")
             if len(raw) > 2_000_000:
                 raise ProviderError("Model response exceeded limit")
             data = json.loads(raw)
             if not isinstance(data, dict):
                 raise ValueError("Invalid model response")
+            if data.get("error") or data.get("done") is not True:
+                raise ProviderError("Local model did not finish successfully; partial output was discarded")
+            if data.get("done_reason") == "length":
+                raise ProviderError("Local model output limit reached; turn not committed")
             msg = data["message"]
             if not isinstance(msg, dict) or msg.get("role") != "assistant":
                 raise ValueError("Invalid assistant message")
@@ -109,8 +142,13 @@ class Ollama:
             message = {k: msg[k] for k in ("role", "content", "tool_calls", "thinking") if k in msg}
             return message, {"model": data.get("model", self.model),
                              "input_tokens": data.get("prompt_eval_count"),
-                             "output_tokens": data.get("eval_count")}
-        except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError) as exc:
+                             "output_tokens": data.get("eval_count"),
+                             "load_duration_ms": round(data.get("load_duration", 0) / 1e6),
+                             "prompt_duration_ms": round(data.get("prompt_eval_duration", 0) / 1e6),
+                             "generation_duration_ms": round(data.get("eval_duration", 0) / 1e6)}
+        except TimeoutError as exc:
+            raise ProviderError("Local model request exceeded the remaining reply budget (maximum 300 seconds); turn not committed") from exc
+        except (urllib.error.URLError, OSError, ValueError, KeyError) as exc:
             raise ProviderError("Ollama unavailable or returned an invalid response; check host and downloaded model") from exc
 
 

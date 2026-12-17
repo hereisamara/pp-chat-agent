@@ -101,7 +101,7 @@ repeat within the configured budgets
 
 An ordinary answer can use one model call. A search followed by an explanation normally needs at least two. If the model reads a product after searching, it may need a third. Multiple calls returned in one assistant message are executed in order, not in parallel.
 
-The default limits are six model rounds and twelve tool calls per turn. The controller checks a 90-second budget between model rounds; each Ollama HTTP call has its own 45-second timeout. These are not a hard 90-second wall-clock cancellation: a request already running can take the total beyond that limit. A response that still requests tools on the last allowed round cannot finish with an answer and the turn rolls back.
+The default limits are six model rounds, twelve tool calls and a shared 300-second deadline per complete reply. The Ollama adapter receives the remaining deadline for each request; the controller rejects late output before executing tools or committing an answer. A response that still requests tools on the last allowed round cannot finish with an answer and the turn rolls back. The independent launcher supervises resource limits while inference runs. See [runtime settings](runtime_config.py) and [edge runtime notes](docs/EDGE_RUNTIME.md).
 
 Invalid tool arguments produce an error result that the model can inspect and correct within the remaining budget. Exhausting the loop or receiving an invalid provider response produces a failed turn rather than an invented answer.
 
@@ -258,4 +258,4 @@ Multiple agents become a separate experiment only if an independent role needs i
 
 The implementation links in the component table are the source of truth for this guide. [README.md](README.md) covers operation and [data source documentation](docs/DATA_SOURCE.md) explains attribution, sampling and the provenance manifest generated after download.
 
-External references already used by the project: [Amazon Science ESCI](https://github.com/amazon-science/esci-data), [Ollama tool calling](https://docs.ollama.com/capabilities/tool-calling), and the [Qwen3-8B model card](https://huggingface.co/Qwen/Qwen3-8B). Treat model suitability as an empirical question for your held-out tasks, not something established by the architecture diagram.
+External references already used by the project: [Amazon Science ESCI](https://github.com/amazon-science/esci-data), [Ollama tool calling](https://docs.ollama.com/capabilities/tool-calling), and the [Qwen3-4B-Instruct-2507 model card](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507). Treat model suitability as an empirical question for held-out tasks. The guarded launcher uses the explicit Instruct variant; the plain scripted server remains available for learning the workflow without inference.

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Lab — Local shopping assistant</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Product Lab home"><span class="brand-mark">P</span><span>Product Lab<small>LOCAL WORKSPACE</small></span></a>
+    <button id="new-chat" class="primary">New conversation</button>
+    <h2>Conversations</h2>
+    <nav id="history" aria-label="Saved conversations"></nav>
+    <div class="sidebar-footer"><span class="privacy-icon">◈</span><div>Built for local exploration<small>Saved locally. Check provider settings before sending.</small></div></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><strong>Catalog assistant</strong><span id="model-status">Checking local model…</span></div><button id="inspect-toggle" class="quiet" aria-expanded="false">Developer view</button></header>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <div class="workspace">
+      <section class="conversation" aria-label="Conversation">
+        <div id="messages" class="messages" aria-live="polite">
+          <div id="welcome" class="welcome"><span class="eyebrow">REAL PRODUCTS. CLEARER CHOICES.</span><h1>Find a good fit.<br>Understand the tradeoffs.</h1><p>Explore a historical product catalog with an assistant that can search, compare, and help you build a shortlist.</p><div class="suggestions"><button data-prompt="Find a quiet bathroom fan with a light. Compare two options and cite their product IDs.">Compare bathroom fans</button><button data-prompt="Help me find lawn mower tires. Ask what details you need first.">Find the right mower tires</button><button data-prompt="What can you verify about product prices and availability?">Understand the data</button></div></div>
+        </div>
+        <div id="proposal" class="proposal" hidden><div><strong>Save this product to your shortlist?</strong><p id="proposal-name"></p><small>This saves your choice; it does not create an order.</small></div><button id="confirm" class="primary">Confirm selection</button></div>
+        <form id="composer" class="composer"><label class="sr-only" for="message-input">Message the catalog assistant</label><textarea id="message-input" rows="2" maxlength="4000" placeholder="Describe what you’re looking for…" required></textarea><button id="send" class="primary" type="submit">Send</button></form>
+        <p class="composer-note">Historical listing data. Current prices, stock, and store policies are not available.</p>
+      </section>
+      <aside class="evidence-panel" aria-label="Product evidence"><div class="panel-heading"><h2>Product evidence</h2><span id="product-count">0 products</span></div><p class="panel-intro">Source details behind the conversation. A match score is not a guarantee of suitability.</p><div id="products"><div class="empty-evidence">Products will appear here after a search or comparison.</div></div><div id="selection" class="selection" hidden></div></aside>
+    </div>
+    <section id="inspector" class="inspector" hidden><div class="panel-heading"><h2>Developer view</h2><button id="refresh-trace" class="quiet">Refresh trace</button></div><div id="metrics" class="metrics"></div><details><summary>Validated session state</summary><pre id="session-state">No conversation selected</pre></details><details><summary>Tool and execution events</summary><pre id="trace">No events yet</pre></details></section>
+  </main>
+</body>
+</html>

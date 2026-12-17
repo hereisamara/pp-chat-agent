@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+import os
 import sqlite3
 import threading
 import time
@@ -11,6 +12,7 @@ from contextlib import contextmanager
 
 from commerce import TOOLS, execute, selection_snapshot
 from providers import ProviderError
+from runtime_config import reply_timeout
 
 SYSTEM = """You help customers discover and compare real products from an Amazon ESCI
 historical catalog subset. Use search_products and get_product for factual evidence.
@@ -58,7 +60,8 @@ class Store:
     def create(self):
         sid = str(uuid.uuid4())
         state = {"id": sid, "stage": "discovery", "needs": {}, "proposal": None,
-                 "selection": None, "dataset": "amazon-esci", "version": 0, "messages": [], "events": []}
+                 "selection": None, "dataset": "amazon-esci", "version": 0, "messages": [], "events": [],
+                 "updated_at": time.time()}
         with self.connect() as db:
             db.execute("INSERT INTO sessions VALUES (?,?)", (sid, json.dumps(state)))
         return state
@@ -69,6 +72,17 @@ class Store:
         if row is None:
             raise APIError(404, "Conversation not found")
         return json.loads(row[0])
+
+    def recent(self):
+        with self.connect() as db:
+            rows = db.execute("SELECT state FROM sessions ORDER BY rowid DESC LIMIT 50").fetchall()
+        result = []
+        for row in rows:
+            state = json.loads(row[0])
+            first = next((m["content"] for m in state["messages"] if m["role"] == "user"), "New conversation")
+            result.append({"id": state["id"], "title": first[:70], "stage": state["stage"],
+                           "updated_at": state.get("updated_at")})
+        return result
 
     def cached(self, sid, rid, fingerprint):
         with self.connect() as db:
@@ -81,6 +95,7 @@ class Store:
     def save(self, state, rid, fingerprint, response):
         previous = state["version"]
         state["version"] += 1
+        state["updated_at"] = time.time()
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT state FROM sessions WHERE id=?", (state["id"],)).fetchone()
@@ -89,6 +104,7 @@ class Store:
             db.execute("UPDATE sessions SET state=? WHERE id=?", (json.dumps(state), state["id"]))
             response["version"] = state["version"]
             response["state"]["version"] = state["version"]
+            response["state"]["updated_at"] = state["updated_at"]
             db.execute("INSERT INTO requests VALUES (?,?,?,?)", (state["id"], rid, fingerprint, json.dumps(response)))
 
 
@@ -158,6 +174,9 @@ class Agent:
                     response = {"ok": False, "reply": reply, "provider": self.provider.name,
                                 "state": public_state(state), "trace": state["events"][start:]}
                     self.store.save(state, rid, fingerprint, response)
+                    if os.environ.get("CHAT_RESOURCE_GUARD") == "1":
+                        from resource_guard import record_failure
+                        record_failure(str(exc))
                     return response
             else:
                 raise APIError(400, "Unknown action")
@@ -165,16 +184,29 @@ class Agent:
             response = {"ok": True, "reply": reply, "provider": self.provider.name,
                         "state": public_state(state), "trace": state["events"][start:]}
             self.store.save(state, rid, fingerprint, response)
+            if os.environ.get("CHAT_RESOURCE_GUARD") == "1":
+                from resource_guard import record_success
+                record_success()
             return response
 
     def run(self, state):
         total_calls = 0
-        started = time.monotonic()
+        deadline = time.monotonic() + reply_timeout()
         for step in range(self.max_steps):
-            if time.monotonic() - started > 90:
+            if time.monotonic() >= deadline:
                 raise ProviderError("Turn time budget exceeded")
             tick = time.monotonic()
-            msg, usage = self.provider.complete([{"role": "system", "content": SYSTEM}] + state["messages"], TOOLS)
+            # Workflow stage is controller-owned; including it here invalidates the
+            # prompt prefix after every search. Needs and pending choice remain explicit.
+            context = {"needs": state["needs"], "pending_selection": state["proposal"]}
+            instructions = SYSTEM + "\nCurrent validated session state:\n" + json.dumps(context)
+            messages = [{"role": "system", "content": instructions}] + state["messages"]
+            if hasattr(self.provider, "complete_before"):
+                msg, usage = self.provider.complete_before(messages, TOOLS, deadline)
+            else:
+                msg, usage = self.provider.complete(messages, TOOLS)
+            if time.monotonic() > deadline:
+                raise ProviderError("Reply deadline exceeded; late output was discarded")
             self.event(state, "model_response", step=step, latency_ms=round((time.monotonic() - tick) * 1000), usage=usage)
             calls = msg.get("tool_calls", [])
             if not isinstance(calls, list) or len(calls) + total_calls > 12:

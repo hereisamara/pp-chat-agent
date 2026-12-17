@@ -16,4 +16,4 @@ Measured 2026-12-17; status updated 2026-12-18.
 - **Resources:** zero reported GPU allocation; approximately 3.26 GiB model-reported loaded memory; sampled thermal state remained nominal. This is not measured peak process RAM.
 - **Status:** further experiments paused at the configured disk-reserve guard; project-owned services stopped.
 
-**Limits:** one query repeated, not a varied customer benchmark. Warm runs benefit from cache reuse. Full claim-grounding rates, held-out task success, multi-turn model workflows and sales impact remain unmeasured. These results use local experimental changes; this update publishes the report only. Raw conversations, datasets, models and test files are excluded.
+**Limits:** one query repeated, not a varied customer benchmark. Warm runs benefit from cache reuse. Full claim-grounding rates, held-out task success, multi-turn model workflows and sales impact remain unmeasured. The CPU configuration, prompt-cache change and optional smoke runner are included in source. Raw conversations, datasets, models and unit test files are excluded.

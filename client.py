@@ -9,7 +9,7 @@ def request(base, path, body=None):
     req = urllib.request.Request(base + path, None if body is None else json.dumps(body).encode(),
                                  {"Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=150) as response:
+        with urllib.request.urlopen(req, timeout=310) as response:
             return json.load(response)
     except urllib.error.HTTPError as exc:
         return json.load(exc)

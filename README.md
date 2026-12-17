@@ -2,7 +2,7 @@
 
 A learning POC for a conversational ecommerce agent using real historical product records from Amazon ESCI. The application combines a model and tool loop, BM25 product search, explicit customer needs, persistent conversations, product shortlists, and execution traces.
 
-This first version contains source code and documentation. Datasets, model weights, credentials, conversation databases, generated reports, and test/evaluation files are not distributed. See [the architecture guide](ARCHITECTURE.md) for the implementation and [data source documentation](docs/DATA_SOURCE.md) for attribution and limitations.
+This repository contains application source, a local browser UI, an optional smoke benchmark runner and documentation. Datasets, model weights, credentials, conversation databases, raw reports and unit tests are not distributed. See [the architecture guide](ARCHITECTURE.md), [measured results](METRICS.md), and [data source documentation](docs/DATA_SOURCE.md).
 
 ## Quick start
 
@@ -29,17 +29,20 @@ The default provider is explicitly labeled **SCRIPTED ROUTING / REAL DATA**. It 
 
 ## Local Qwen with Ollama
 
-Install [Ollama](https://docs.ollama.com/) separately and download a tool-capable model. Qwen3-8B is one supported starting model; ensure your machine has sufficient memory and storage.
+On macOS, install [Ollama](https://docs.ollama.com/) separately, import the catalog as above, then use the guarded launcher. The local browser app includes conversation history, product evidence, explicit shortlist confirmation, and a developer trace.
 
 ```sh
-ollama pull qwen3:8b
-CHAT_PROVIDER=ollama CHAT_MODEL=qwen3:8b python3 server.py
+python3 run_local.py
+# Open http://127.0.0.1:8080
 ```
 
-Ollama must be serving at `http://127.0.0.1:11434`, or the endpoint specified by `OLLAMA_URL`. Stop another chat-server instance before reusing its port. A short model-backed conversation can run without the HTTP chat server:
+The default is the explicit non-thinking `qwen3:4b-instruct-2507-q4_K_M` model with **CPU-only inference on four threads**, a 4096-token context and a 384-token output cap. A complete reply shares one five-minute deadline across its model/tool rounds. The local adapter always sends `num_gpu: 0`; there is no GPU or cloud fallback. Its first run downloads weights into ignored `.runtime/models/`; later runs reuse them. The launcher starts its own loopback Ollama service and app, supervises resources, and stops its owned services on Ctrl-C, termination signals or a resource limit. Keep the launcher running while using the app. It refuses to manage an existing Ollama server and reports readiness only after the HTTP health check succeeds. See the [local app plan](docs/LOCAL_APP_PLAN.md) and [edge runtime notes](docs/EDGE_RUNTIME.md). The resource guard currently requires macOS; other systems need equivalent resource checks.
+
+For an independently managed Ollama service, the unguarded API and terminal sample remain available:
 
 ```sh
-CHAT_PROVIDER=ollama CHAT_MODEL=qwen3:8b python3 sample.py
+CHAT_PROVIDER=ollama CHAT_MODEL=qwen3:4b-instruct-2507-q4_K_M python3 server.py
+CHAT_PROVIDER=ollama CHAT_MODEL=qwen3:4b-instruct-2507-q4_K_M python3 sample.py
 ```
 
 The adapter follows Ollama's [chat API](https://docs.ollama.com/api/chat) and [tool-calling format](https://docs.ollama.com/capabilities/tool-calling). There is no silent fallback to scripted replies when inference fails.
@@ -68,6 +71,11 @@ The application reads environment variables. [.env.example](.env.example) is a c
 |---|---|
 | `CHAT_PROVIDER` | `demo` by default, or `ollama` / `openrouter` |
 | `CHAT_MODEL` | Model name for the selected provider |
+| `CHAT_CONTEXT` | CPU context size; default 4096, bounded to 2048–8192 |
+| `CHAT_MAX_TOKENS` | Output cap; default 384, bounded to 128–1024 |
+| `CHAT_THREADS` | CPU threads; default 4, bounded to 1–6 |
+| `CHAT_BATCH` | Prompt batch; default 128, bounded to 32–256 |
+| `CHAT_REPLY_TIMEOUT` | Complete-reply budget; default and maximum 300 seconds |
 | `OLLAMA_URL` | Ollama server base URL; defaults to loopback port 11434 |
 | `OLLAMA_API_KEY` | Optional authentication for an Ollama endpoint |
 | `OPENROUTER_API_KEY` | Required for OpenRouter |
@@ -86,7 +94,9 @@ The bounded slice is a convenience sample with potentially incomplete query cand
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/health` | Provider and catalog status; not model readiness |
+| GET | `/` | Local browser chat app |
+| GET | `/health` | Provider, downloaded-model and catalog status; not a successful-inference check |
+| GET | `/conversations` | Recent local conversations |
 | POST | `/conversations` | Create a session with `{}` |
 | GET | `/conversations/{id}` | Public state and transcript |
 | POST | `/conversations/{id}/messages` | `{"request_id":"turn-1","message":"bathroom fan with light"}` |
@@ -97,12 +107,13 @@ Sessions are saved to the ignored `esci_chat.sqlite3` file. Use `server.py --db 
 
 Tool schemas are validated in Python. Completed state and replay responses commit together. The same request ID/body replays the saved result; conflicting reuse returns HTTP 409. Model failures roll back draft state and retain diagnostic events. Six model rounds, twelve tool calls and timeouts bound execution.
 
-This is a local development server: loopback binding, browser-origin writes blocked, no authentication or public deployment hardening. Transcripts and required provider reasoning can be stored in the local database; public responses omit reasoning. Prompted citation/grounding behavior is not independently verified by the controller. External transaction integrations would need their own authorization, idempotency and recovery design.
+This is a local development server: loopback binding, Host validation, same-origin browser requests, and no authentication or public deployment hardening. Transcripts and required provider reasoning can be stored in the local database; public responses omit separate reasoning fields. Prompted citation/grounding behavior is not independently verified by the controller. External transaction integrations would need their own authorization, idempotency and recovery design.
 
 ## Documentation and diagrams
 
 - [Architecture learning guide](ARCHITECTURE.md): model loop, tools, state, persistence and exercises.
+- [Local app and evaluation plan](docs/LOCAL_APP_PLAN.md): guarded Qwen runtime, milestones and measurement criteria.
 - [Data source and attribution](docs/DATA_SOURCE.md): acquisition, license, normalization and limitations.
 - [Diagram sources and previews](docs/diagrams): editable SVG/Mermaid and small PNG illustrations.
 
-Regenerating diagram images is optional and needs Pillow plus the fonts used by `docs/build_diagrams.py`. It is not a dependency of the chat application. Tests, evaluation scripts, benchmark reports and datasets are outside the scope of this initial source-only version.
+Regenerating diagram images is optional and needs Pillow plus the fonts used by `docs/build_diagrams.py`. It is not a dependency of the chat application. The opt-in `experiment.py` runner records local smoke measurements against a running guarded app; see [edge runtime notes](docs/EDGE_RUNTIME.md). Unit tests, retrieval-label evaluation, raw reports and datasets are excluded from this release.
