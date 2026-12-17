@@ -26,7 +26,7 @@ There is one model agent. Search, product lookup, remembered needs, policy looku
 | Milestone | Evidence and status |
 | --- | --- |
 | Safe CPU runtime | CPU placement verified; resource guard, bounded settings and shared five-minute reply budget implemented |
-| Local app | Chat, history, product evidence, shortlist confirmation and developer traces implemented; browser walkthrough remains unverified |
+| Local app | Chat, history, product evidence, shortlist confirmation and developer traces implemented; desktop/narrow walkthrough and targeted keyboard checks reviewed in [VISUAL_REVIEW.md](VISUAL_REVIEW.md) |
 | Real-model smoke | One catalog-search scenario passed in four runs, including three optimized repeats; see [metrics](../METRICS.md) |
 | Varied quality baseline | Plan 30 development and 20 held-out authored scenarios using real records; not completed |
 | Improvement study | Compare one setting/failure category at a time, preserve configuration and failures, then evaluate frozen changes on held-out scenarios |

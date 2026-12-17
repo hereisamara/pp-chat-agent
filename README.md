@@ -4,6 +4,28 @@ A learning POC for a conversational ecommerce agent using real historical produc
 
 This repository contains application source, a local browser UI, an optional smoke benchmark runner and documentation. Datasets, model weights, credentials, conversation databases, raw reports and unit tests are not distributed. See [the architecture guide](ARCHITECTURE.md), [measured results](METRICS.md), and [data source documentation](docs/DATA_SOURCE.md).
 
+## Showcase
+
+[![Product Lab walkthrough preview](docs/media/showcase.gif)](docs/media/showcase.mp4)
+
+[Watch the captioned video — 33 seconds, MP4, about 374 KB](docs/media/showcase.mp4) · [Desktop screenshot](docs/media/answer.jpg) · [Narrow screenshot](docs/media/narrow.jpg) · [Visual review](docs/VISUAL_REVIEW.md)
+
+The video is an edited sequence of actual app screenshots. The recommendation and its metrics replay a successful recorded Qwen run; the subsequent shortlist controls use scripted routing and deterministic confirmation. No new model inference ran during capture, and playback speed is not inference latency. Only the clean authored showcase session is shown.
+
+## How it works
+
+![Application architecture: browser, bounded agent controller, local model, validated tools, product catalog and SQLite](docs/diagrams/architecture.png)
+
+1. Describe a product in browser chat. The controller sends the request and validated session needs to the configured model.
+2. The model requests tools. Python validates their arguments, searches the real historical catalog and returns product evidence.
+3. The assistant recommends or compares products using record IDs and source links. Missing prices, stock and store policies remain unknown.
+4. Choosing a product creates a pending shortlist proposal. A separate **Confirm selection** action saves it; no cart or order is created.
+5. Conversation history persists in SQLite. **Developer view** exposes model timings, tool results and validated state for learning and debugging.
+
+The guarded launcher uses local CPU Qwen. The default `server.py` provider uses scripted routing for an interactive workflow demonstration. These are separate modes: a scripted demonstration does not establish model quality. See [metrics](METRICS.md) for the recorded Qwen results.
+
+The [visual review](docs/VISUAL_REVIEW.md) documents the tested states, fixes and remaining limits.
+
 ## Quick start
 
 Python 3.9+ is required. The application uses the Python standard library; no Python package installation is needed for the chat server.
